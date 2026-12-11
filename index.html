@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustIn.com | Online Store</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--brand:#5b4bdb;--brand2:#4032b8;--bg:#f6f7fb;--line:#e7e9f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0}
+.logo{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:-.6px}
+.logo span{color:var(--ink)}
+.search{flex:1;max-width:480px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--brand);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--brand2)}.cart-btn{white-space:nowrap}
+.hero{margin:24px 0;padding:35px;border-radius:20px;background:linear-gradient(120deg,#211b60,#6759e8);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}.hero p{line-height:1.5;max-width:520px;color:#eeedff}.hero .tag{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#d6d2ff}
+.hero-art{font-size:88px;min-width:130px;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px}.section-head h2{margin:0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:white;color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+.chip.active{background:var(--brand);color:white;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo{height:155px;background:#f0efff;display:grid;place-items:center;font-size:60px}
+.info{padding:14px}.category{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.info h3{font-size:16px;margin:7px 0}.price{font-weight:800;font-size:18px;margin:8px 0 12px}
+.info button{width:100%}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+.checkout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:28px 0 45px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.panel h2{margin-top:0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit}
+textarea{min-height:75px;resize:vertical}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:16px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+footer{background:#17172b;color:#ddd;padding:25px 0;text-align:center;font-size:13px}
+.empty{color:var(--muted);padding:12px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.checkout{grid-template-columns:1fr}.hero-art{font-size:65px}}
+@media(max-width:520px){.top{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.hero{padding:24px}.hero-art{font-size:48px;min-width:60px}.grid{gap:10px}.photo{height:120px;font-size:48px}.info{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo">Trust<span>In.com</span></div>
+  <input class="search" id="search" placeholder="Search products..." aria-label="Search products">
+  <button class="cart-btn" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Cart (<span id="cartCount">0</span>)</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="tag">Your online marketplace</div><h1>Everything you need, in one place.</h1>
+    <p>Explore everyday essentials, fashion, electronics and more. Add products to your cart and place an order in a few simple steps.</p>
+    <a class="btn" href="#products">Shop now</a></div>
+    <div class="hero-art" aria-hidden="true">🛍️</div>
+  </section>
+  <div class="section-head" id="products"><h2>Shop products</h2><span class="note">Demo products — replace with your own</span></div>
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="productGrid"></div>
+
+  <section class="panel" style="margin:24px 0">
+    <h2>Quetta Open Parcel Delivery</h2>
+    <p>Inspect your parcel before paying. If you accept the product, pay the product price. If you reject it, you only pay the delivery charge.</p>
+    <p><strong>Delivery charges:</strong> PKR 200–300, depending on the delivery area.</p>
+  </section>
+  <section class="checkout" id="checkout">
+    <div class="panel"><h2>Your details</h2>
+      <form id="orderForm">
+        <label for="customer">Full name</label><input id="customer" required placeholder="Your name">
+        <label for="phone">Phone number</label><input id="phone" required type="tel" placeholder="Your contact number">
+        <label for="address">Delivery address</label><textarea id="address" required placeholder="House, street, area, city"></textarea>
+        <label for="payment">Payment method</label>
+        <select id="payment"><option>Cash on delivery</option><option>Online bank / wallet transfer (confirm with seller)</option></select>
+        <p class="note">Online payment is not processed on this demo site. Add a payment gateway before accepting online payments.</p>
+        <label for="message">Order notes (optional)</label><textarea id="message" placeholder="Any extra instructions"></textarea>
+        <button type="submit">Place order via WhatsApp</button>
+      </form>
+    </div>
+    <div class="panel"><h2>Your cart</h2><div id="cartItems" class="empty">Your cart is empty.</div>
+      <div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+      <p class="note">Prices shown are sample prices. Update products and currency in the website file before publishing.</p>
+      <button class="chip" style="width:100%" onclick="clearCart()">Clear cart</button>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> TrustIn.com. Store name, products and contact details can be customized.</div></footer>
+<script>
+const WHATSAPP_NUMBER = "923216936731"; // Pakistan WhatsApp number in international format.
+const products = [
+ {id:1,name:"Classic T-Shirt",category:"Fashion",price:1200,icon:"👕"},
+ {id:2,name:"Everyday Sneakers",category:"Fashion",price:3500,icon:"👟"},
+ {id:3,name:"Wireless Headphones",category:"Electronics",price:4200,icon:"🎧"},
+ {id:4,name:"Smart Watch",category:"Electronics",price:5500,icon:"⌚"},
+ {id:5,name:"Travel Backpack",category:"Accessories",price:2800,icon:"🎒"},
+ {id:6,name:"Water Bottle",category:"Home",price:650,icon:"🥤"},
+ {id:7,name:"Desk Lamp",category:"Home",price:1800,icon:"💡"},
+ {id:8,name:"Skincare Set",category:"Beauty",price:2200,icon:"🧴"}
+];
+let cart = [];
+let activeCategory = "All";
+const money = n => "PKR " + n.toLocaleString("en-PK");
+function renderCategories(){
+ const cats=["All",...new Set(products.map(p=>p.category))];
+ document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${c===activeCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const shown=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&p.name.toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="photo">${p.icon}</div><div class="info"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button onclick="addToCart(${p.id})">Add to cart</button></div></article>`).join(""):'<p class="empty">No products found.</p>';
+}
+function setCategory(c){activeCategory=c;renderCategories();renderProducts()}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});renderCart()}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(item){item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id)}renderCart()}
+function clearCart(){cart=[];renderCart()}
+function renderCart(){
+ const count=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);
+ document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const p=products.find(p=>p.id===x.id);return `<div class="cart-line"><span>${p.name}<br><small>${money(p.price)} × ${x.qty}</small></span><span><button aria-label="Decrease quantity" onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button aria-label="Increase quantity" onclick="changeQty(${p.id},1)">+</button></span></div>`}).join(""):'<div class="empty">Your cart is empty.</div>';
+}
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!cart.length){alert("Please add at least one product to your cart.");return}
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),payment=document.getElementById("payment").value,notes=document.getElementById("message").value.trim();
+ const lines=cart.map(x=>{const p=products.find(p=>p.id===x.id);return `- ${p.name} x ${x.qty}: ${money(p.price*x.qty)}`}).join("\n");
+ const total=cart.reduce((s,x)=>s+x.qty*products.find(p=>p.id===x.id).price,0);
+ const msg=`New TrustIn.com order\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}\n\nItems:\n${lines}\n\nTotal: ${money(total)}\nNotes: ${notes||"None"}`;
+ if(WHATSAPP_NUMBER==="923000000000"){alert("Before using WhatsApp orders, replace the demo WhatsApp number in the website file.");return}
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCategories();renderProducts();renderCart();
+</script>
+</body></html>
